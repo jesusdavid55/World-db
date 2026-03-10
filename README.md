@@ -3,9 +3,12 @@
 Este proyecto es una aplicación web sencilla desarrollada para Sofía Restrepo, diseñada para explorar datos demográficos de países y ciudades utilizando la base de datos `world`.
 
 ## 1. Arquitectura del Proyecto
-La aplicación sigue una arquitectura monolítica simple basada en PHP:
-- **Frontend:** HTML5, CSS3 (embebido en PHP para portabilidad).
-- **Backend:** PHP 8.x utilizando la extensión PDO (PHP Data Objects) para acceso seguro a datos.
+La aplicación sigue el **patrón de diseño MVC (Modelo-Vista-Controlador)** utilizando PHP puro (PHP 8.x):
+- **Config:** Carpeta `config/` que contiene la configuración y conexión centralizada (PDO) a la base de datos.
+- **Modelos:** Carpeta `models/` que gestiona los accesos a datos (`CityModel` para las reglas de escala de población y `CountryModel` para listar países).
+- **Controlador:** Carpeta `controllers/` (`CityController`) que atiende la solicitud, prepara la data y la inyecta.
+- **Vista:** Carpeta `views/` donde se ubica la interfaz en HTML5 y CSS3 responsivo.
+- **Frontend:** HTML/CSS puro sin dependencias externas pesadas.
 - **Base de Datos:** MariaDB/MySQL (XAMPP).
 
 ## 2. Estructura de la Base de Datos
@@ -17,9 +20,10 @@ La aplicación utiliza la tabla `City` y `Country` de la base de datos `world.sq
 
 ## 3. Funcionalidades
 1. **Selector de Países:** Carga dinámicamente los países desde la base de datos en orden alfabético.
-2. **Filtrado por País:** Al seleccionar un país, el sistema recupera todas las ciudades asociadas.
-3. **Análisis de Población:** Las ciudades se presentan ordenadas de mayor a menor población, facilitando la identificación de los núcleos urbanos más densos.
-4. **Diseño Responsivo:** Adaptado para dispositivos móviles, tablets y computadoras de escritorio.
+2. **Filtrado Exclusivo y Top 10:** Al seleccionar un país, el sistema despliega dos secciones clave:
+   - El Top 10 de ciudades con MAYOR población.
+   - El Top 10 de ciudades con MENOR población.
+3. **Diseño Responsivo:** Adaptado visualmente (sistema Grids y Cards) para facilitar el acceso a la ingeniera Sofía Restrepo desde su PC personal, Tablet y Teléfono inteligente.
 
 ## 4. Requisitos de Instalación
 1. Instalar **XAMPP**.
@@ -28,4 +32,4 @@ La aplicación utiliza la tabla `City` y `Country` de la base de datos `world.sq
 4. Acceder vía `http://localhost/world-db/index.php`.
 
 ---
-Desarrollado con ❤️ para Sofía Restrepo.
+Desarrollado por Jesus David Fernandez Muñoz
